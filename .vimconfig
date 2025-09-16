@@ -1,0 +1,11 @@
+if !exists('&gitroot')
+    let gitroot=expand('<sfile>:p:h')
+endif
+
+exe 'set path=' . gitroot
+exe 'set path+=' . gitroot . '/asm/**'
+exe 'set path+=' . gitroot . '/dasm/**'
+exe 'set path+=' . gitroot . '/exe/**'
+
+" file types
+au BufRead,BufNewFile .vimconfig setf vim

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+BUILD_TYPE=$1
+OSX_ARCHITECTURES="arm64"
+
+if [ -z "$BUILD_TYPE" ]; then
+    BUILD_TYPE=Debug
+fi
+
+cmake .. -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
+         -DCMAKE_OSX_ARCHITECTURES="$OSX_ARCHITECTURES"
